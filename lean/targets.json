@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110948-9301-CCEGConjecture88CayleyMaximumAvoidance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $A_n(p)$ count the length-$n$ Cayley permutations avoiding a pattern $p$, and let $A_{n,k}(p)$ count those with maximum letter exactly $k$. Cerbai, Claesson, Ernst and Golab’s Conjecture 8.8 compares patterns of the same length with $\\max(p)\\le \\max(q)$. Its prose refers to total avoidance counts, and its displayed notation uses a single subscript where the paper’s exact-maximum notation takes both a maximum and a length.\n\nDoes at least one of the following universal comparisons hold? In each comparison, quantify over every common pattern length $m$ and every pair of Cayley patterns $p,q$ of length $m$ satisfying $\\max(p)\\le\\max(q)$.\n\n1. For every host length $n$ and every common exact host maximum $k$, $A_{n,k}(p)\\ge A_{n,k}(q)$.\n2. For every host length $n$, $A_n(p)\\ge A_n(q)$.",
+          "title": "Cerbai–Claesson–Ernst–Golab Conjecture 8.8 on maxima and Cayley avoidance counts",
+          "value": "Equal pattern maxima would force equal avoidance counts by swapping the patterns in the proposed weak inequality. A single unequal pair shows that the maximum alone cannot determine the counts."
+        },
+        "zh": {
+          "statement": "设 $A_n(p)$ 为长度为 $n$ 且规避模式 $p$ 的凯莱排列数，$A_{n,k}(p)$ 为其中最大字母恰为 $k$ 的排列数。Cerbai、Claesson、Ernst 和 Golab 的猜想 8.8 比较满足 $\\max(p)\\le\\max(q)$ 的等长模式。猜想前的文字谈的是规避总数，展示公式只写了一个下标，而论文中按最大字母计数的记号需要另给长度。\n\n以下两个全称比较至少有一个成立吗？每个比较都量化所有共同的模式长度 $m$，以及所有满足 $\\max(p)\\le\\max(q)$ 的长度为 $m$ 的凯莱模式 $p,q$。\n\n1. 对每个排列长度 $n$ 和每个共同的确切最大字母 $k$，有 $A_{n,k}(p)\\ge A_{n,k}(q)$。\n2. 对每个排列长度 $n$，有 $A_n(p)\\ge A_n(q)$。",
+          "title": "Cerbai–Claesson–Ernst–Golab 猜想 8.8：最大字母与凯莱排列规避计数",
+          "value": "将两个最大字母相同的模式在所提弱不等式中交换位置，即可推出它们的规避数应当相等。一对计数不同的模式就说明最大字母不足以决定规避数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giulio Cerbai",
+          "Anders Claesson",
+          "Dana C. Ernst",
+          "Hannah Golab"
+        ],
+        "locator": "Journal §8, Conjecture 8.8, printed p. 296, with the same-length preamble on p. 295. Definitions and the published counterexample data are on pp. 280 and 293.",
+        "path": "README.md",
+        "prior_credit": "Cerbai, Claesson, Ernst and Golab give the unequal counts for the equal-maximum patterns 1423 and 1342 on p. 280. With p = 1423 and q = 1342, these counts refute the total comparison. The total is a sum over exact maxima, so at least one summand also violates the required inequality. The pinned TrureTuring theorem independently refutes both comparisons using 1122 and 1112 at length five.",
+        "revision": "593a148810e8114fafac14c48c4edff455f54d4c",
+        "sha256": "bae355378c437aaac4075c9f7ab75fc127380dd77d6a18e8f2325dfcd7b8b943"
+      },
+      "state": "preparing",
+      "target_digest": "0669c754cfcdd5f765e7eade2084040ad0876b7b225583e0c7076ffc373fb0dd"
+    }
+  }
 }
