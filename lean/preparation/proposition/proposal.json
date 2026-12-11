@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A Cayley permutation of length $n$ and maximum $k$ is a word that uses each letter of $\\{1,\\ldots,k\\}$ and no others.",
+      "id": "packed-words",
+      "lean_fragment": "abbrev cayley88RankedWord (n k : ℕ) := {w : Fin n → Fin k // Function.Surjective w}\n\nabbrev cayley88Word (n : ℕ) := Σ k : ℕ, cayley88RankedWord n k\n\n/-- The largest positive letter, with value zero for the empty word. -/\ndef cayley88MaxLetter {n : ℕ} (w : cayley88Word n) : ℕ := w.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pattern of length $m$ occurs if there are $m$ strictly increasing positions whose letters have the same strict comparisons and equalities as the pattern.",
+      "id": "scattered-occurrence",
+      "lean_fragment": "def cayley88SameOrder {m n a k : ℕ} (p : Fin m → Fin a) (w : Fin n → Fin k)\n    (positions : Fin m → Fin n) : Prop :=\n  ∀ i j : Fin m, i < j →\n    ((w (positions i) < w (positions j) ↔ p i < p j) ∧\n     (w (positions i) = w (positions j) ↔ p i = p j))\n\n/-- A scattered occurrence preserves strict comparisons and equalities. -/\ndef cayley88Contains {m n a k : ℕ} (p : Fin m → Fin a) (w : Fin n → Fin k) : Prop :=\n  ∃ positions : Fin m → Fin n, StrictMono positions ∧ cayley88SameOrder p w positions",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $A_{n,k}(p)$ count those with maximum letter exactly $k$.",
+      "id": "exact-maximum-count",
+      "lean_fragment": "noncomputable def cayley88RankAvoiders {m : ℕ} (n k : ℕ) (p : cayley88Word m) :\n    Finset (Fin n → Fin k) := by\n  classical\n  exact Finset.univ.filter fun w => Function.Surjective w ∧ ¬ cayley88Contains p.2.1 w\n\nnoncomputable def cayley88RankAvoiderCount {m : ℕ} (n k : ℕ) (p : cayley88Word m) : ℕ :=\n  (cayley88RankAvoiders n k p).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_n(p)$ count the length-$n$ Cayley permutations avoiding a pattern $p$",
+      "id": "total-count",
+      "lean_fragment": "noncomputable def cayley88AvoiderCount {m : ℕ} (n : ℕ) (p : cayley88Word m) : ℕ :=\n  Nat.card {w : Σ k : ℕ, Fin n → Fin k // Function.Surjective w.2 ∧ ¬ cayley88Contains p.2.1 w.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All length and maximum indices are nonnegative integers. The empty word has maximum zero. An impossible length and maximum combination has count zero.",
+      "id": "index-boundaries",
+      "lean_fragment": "abbrev cayley88RankedWord (n k : ℕ) := {w : Fin n → Fin k // Function.Surjective w}\n\nabbrev cayley88Word (n : ℕ) := Σ k : ℕ, cayley88RankedWord n k\n\n/-- The largest positive letter, with value zero for the empty word. -/\ndef cayley88MaxLetter {n : ℕ} (w : cayley88Word n) : ℕ := w.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each comparison, quantify over every common pattern length $m$ and every pair of Cayley patterns $p,q$ of length $m$ satisfying $\\max(p)\\le\\max(q)$.",
+      "id": "common-pattern-length-and-weak-premise",
+      "lean_fragment": "  ∀ (m : ℕ) (p q : cayley88Word m), cayley88MaxLetter p ≤ cayley88MaxLetter q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every host length $n$ and every common exact host maximum $k$, $A_{n,k}(p)\\ge A_{n,k}(q)$.",
+      "id": "exact-maximum-comparison",
+      "lean_fragment": "def cayley88ExactMaximumClaim : Prop :=\n  ∀ (m : ℕ) (p q : cayley88Word m), cayley88MaxLetter p ≤ cayley88MaxLetter q →\n    ∀ (n k : ℕ), cayley88RankAvoiderCount n k q ≤ cayley88RankAvoiderCount n k p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every host length $n$, $A_n(p)\\ge A_n(q)$.",
+      "id": "total-comparison",
+      "lean_fragment": "def cayley88UnrestrictedClaim : Prop :=\n  ∀ (m : ℕ) (p q : cayley88Word m), cayley88MaxLetter p ≤ cayley88MaxLetter q →\n    ∀ n : ℕ, cayley88AvoiderCount n q ≤ cayley88AvoiderCount n p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does at least one of the following universal comparisons hold?",
+      "id": "disjunction-of-universal-readings",
+      "lean_fragment": "def wishpool_target_prop : Prop := cayley88ExactMaximumClaim ∨ cayley88UnrestrictedClaim",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-593a148810e8114fafac14c48c4edff455f54d4c",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the weak comparison at every common exact host maximum and for the total at each host length as a disjunction of two universal claims.",
+      "credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst and Hannah Golab posed Conjecture 8.8 and published the unequal totals on p. 280. Those data refute both readings. TrureTuring contributors gave a separate formal refutation by the patterns 1122 and 1112.",
+      "motivation": "If avoidance counts obeyed the proposed weak comparison, swapping two equal-maximum patterns would force their counts to agree.",
+      "statement": "Let $A_n(p)$ count the length-$n$ Cayley permutations avoiding a pattern $p$, and let $A_{n,k}(p)$ count those with maximum letter exactly $k$. Cerbai, Claesson, Ernst and Golab’s Conjecture 8.8 compares patterns of the same length with $\\max(p)\\le \\max(q)$. Its prose refers to total avoidance counts, and its displayed notation uses a single subscript where the paper’s exact-maximum notation takes both a maximum and a length.\n\nDoes at least one of the following universal comparisons hold? In each comparison, quantify over every common pattern length $m$ and every pair of Cayley patterns $p,q$ of length $m$ satisfying $\\max(p)\\le\\max(q)$.\n\n1. For every host length $n$ and every common exact host maximum $k$, $A_{n,k}(p)\\ge A_{n,k}(q)$.\n2. For every host length $n$, $A_n(p)\\ge A_n(q)$.",
+      "title": "Cerbai–Claesson–Ernst–Golab Conjecture 8.8 on maxima and Cayley avoidance counts"
+    },
+    "zh": {
+      "contribution": "Lean 分别形式化固定共同确切最大字母的计数比较与各长度的总数比较，再取这两个全称命题的析取。",
+      "credit": "Giulio Cerbai、Anders Claesson、Dana C. Ernst 和 Hannah Golab 提出猜想 8.8，并在论文第 280 页给出足以否定两种读法的计数。TrureTuring 贡献者用 1122 和 1112 给出独立的形式化否证。",
+      "motivation": "如果所提弱不等式成立，互换两个最大字母相同的模式就会迫使它们的规避计数相等。",
+      "statement": "设 $A_n(p)$ 为长度为 $n$ 且规避模式 $p$ 的凯莱排列数，$A_{n,k}(p)$ 为其中最大字母恰为 $k$ 的排列数。Cerbai、Claesson、Ernst 和 Golab 的猜想 8.8 比较满足 $\\max(p)\\le\\max(q)$ 的等长模式。猜想前的文字谈的是规避总数，展示公式只写了一个下标，而论文中按最大字母计数的记号需要另给长度。\n\n以下两个全称比较至少有一个成立吗？每个比较都量化所有共同的模式长度 $m$，以及所有满足 $\\max(p)\\le\\max(q)$ 的长度为 $m$ 的凯莱模式 $p,q$。\n\n1. 对每个排列长度 $n$ 和每个共同的确切最大字母 $k$，有 $A_{n,k}(p)\\ge A_{n,k}(q)$。\n2. 对每个排列长度 $n$，有 $A_n(p)\\ge A_n(q)$。",
+      "title": "Cerbai–Claesson–Ernst–Golab 猜想 8.8：最大字母与凯莱排列规避计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110948-9301-CCEGConjecture88CayleyMaximumAvoidance",
+  "review_scope": {
+    "boundary_cases": "The empty word has maximum zero. Its host count depends on whether it avoids the pattern. An empty pattern occurs in every host. An impossible host stratum contributes zero and all maxima greater than host length are impossible.",
+    "correspondence": {
+      "conclusion": "The p-avoider count is at least the q-avoider count at every host length, with an extra common exact-maximum index in the first reading.",
+      "correspondence": "Readme clauses are paired verbatim to Target.lean. Surjections encode packed words, StrictMono and the pairwise tests encode containment, and the two cardinalities implement the stated avoidance counts.",
+      "definitions": "The packed alphabet is described on p. 268, strict scattered containment and total avoidance on p. 280, and exact-maximum counts on p. 293.",
+      "hypotheses": "In each reading the patterns are Cayley permutations of a common length and the maximum of p is weakly less than that of q.",
+      "reviewer": "site-review-FS12rFQYtIa4SyT1ixFCssZ4k7_9RxGzxiFq6djznx4",
+      "scope": "The positive target is the disjunction of the two universal readings of Conjecture 8.8. The journal counts entail its refutation, and the separate formal result refutes that same target.",
+      "source_statement": "The fixed journal version states Conjecture 8.8 on p. 296 and gives the common pattern length in the preceding preamble on p. 295."
+    },
+    "dependencies": "Target.lean uses finite ordinal functions, finset cardinality and Nat.card from Mathlib. The candidate citation separately imports the pinned TrureTuring declaration for the negated target.",
+    "domains": "Patterns and hosts use consecutive positive integers, reindexed in Lean by finite ordinal ranks. Pattern length, host length and exact maximum are natural numbers.",
+    "nonvacuity": "The nonempty length-four patterns 1423 and 1342 have equal maxima and unequal totals at host length seven. The pinned formal refutation uses the distinct patterns 1122 and 1112.",
+    "preparer": "site-publication-593a148810e8114fafac14c48c4edff455f54d4c",
+    "reviewer": "site-review-FS12rFQYtIa4SyT1ixFCssZ4k7_9RxGzxiFq6djznx4",
+    "source_sha256": "bae355378c437aaac4075c9f7ab75fc127380dd77d6a18e8f2325dfcd7b8b943",
+    "target_digest": "0669c754cfcdd5f765e7eade2084040ad0876b7b225583e0c7076ffc373fb0dd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Cerbai",
+      "Anders Claesson",
+      "Dana C. Ernst",
+      "Hannah Golab"
+    ],
+    "locator": "Journal §8, Conjecture 8.8, printed p. 296, with the same-length preamble on p. 295. Definitions and the published counterexample data are on pp. 280 and 293.",
+    "path": "README.md",
+    "prior_credit": "Cerbai, Claesson, Ernst and Golab give the unequal counts for the equal-maximum patterns 1423 and 1342 on p. 280. With p = 1423 and q = 1342, these counts refute the total comparison. The total is a sum over exact maxima, so at least one summand also violates the required inequality. The pinned TrureTuring theorem independently refutes both comparisons using 1122 and 1112 at length five.",
+    "revision": "593a148810e8114fafac14c48c4edff455f54d4c",
+    "sha256": "bae355378c437aaac4075c9f7ab75fc127380dd77d6a18e8f2325dfcd7b8b943"
+  },
+  "source_digest": "bae355378c437aaac4075c9f7ab75fc127380dd77d6a18e8f2325dfcd7b8b943",
+  "sources": {
+    "README.md": {
+      "sha256": "bae355378c437aaac4075c9f7ab75fc127380dd77d6a18e8f2325dfcd7b8b943"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Pi\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- A packed word of length n with exactly k distinct letters.\nThe positive letter a is represented by the zero-based index a - 1. -/\nabbrev cayley88RankedWord (n k : ℕ) := {w : Fin n → Fin k // Function.Surjective w}\n\nabbrev cayley88Word (n : ℕ) := Σ k : ℕ, cayley88RankedWord n k\n\n/-- The largest positive letter, with value zero for the empty word. -/\ndef cayley88MaxLetter {n : ℕ} (w : cayley88Word n) : ℕ := w.1\n\ndef cayley88SameOrder {m n a k : ℕ} (p : Fin m → Fin a) (w : Fin n → Fin k)\n    (positions : Fin m → Fin n) : Prop :=\n  ∀ i j : Fin m, i < j →\n    ((w (positions i) < w (positions j) ↔ p i < p j) ∧\n     (w (positions i) = w (positions j) ↔ p i = p j))\n\n/-- A scattered occurrence preserves strict comparisons and equalities. -/\ndef cayley88Contains {m n a k : ℕ} (p : Fin m → Fin a) (w : Fin n → Fin k) : Prop :=\n  ∃ positions : Fin m → Fin n, StrictMono positions ∧ cayley88SameOrder p w positions\n\nnoncomputable def cayley88RankAvoiders {m : ℕ} (n k : ℕ) (p : cayley88Word m) :\n    Finset (Fin n → Fin k) := by\n  classical\n  exact Finset.univ.filter fun w => Function.Surjective w ∧ ¬ cayley88Contains p.2.1 w\n\nnoncomputable def cayley88RankAvoiderCount {m : ℕ} (n k : ℕ) (p : cayley88Word m) : ℕ :=\n  (cayley88RankAvoiders n k p).card\n\nnoncomputable def cayley88AvoiderCount {m : ℕ} (n : ℕ) (p : cayley88Word m) : ℕ :=\n  Nat.card {w : Σ k : ℕ, Fin n → Fin k // Function.Surjective w.2 ∧ ¬ cayley88Contains p.2.1 w.2}\n\ndef cayley88ExactMaximumClaim : Prop :=\n  ∀ (m : ℕ) (p q : cayley88Word m), cayley88MaxLetter p ≤ cayley88MaxLetter q →\n    ∀ (n k : ℕ), cayley88RankAvoiderCount n k q ≤ cayley88RankAvoiderCount n k p\n\ndef cayley88UnrestrictedClaim : Prop :=\n  ∀ (m : ℕ) (p q : cayley88Word m), cayley88MaxLetter p ≤ cayley88MaxLetter q →\n    ∀ n : ℕ, cayley88AvoiderCount n q ≤ cayley88AvoiderCount n p\n\n/-- At least one reading of the weak maximum comparison holds universally. -/\ndef wishpool_target_prop : Prop := cayley88ExactMaximumClaim ∨ cayley88UnrestrictedClaim\n",
+    "state": "preparing",
+    "target_digest": "0669c754cfcdd5f765e7eade2084040ad0876b7b225583e0c7076ffc373fb0dd"
+  },
+  "target_id": "proposition"
+}

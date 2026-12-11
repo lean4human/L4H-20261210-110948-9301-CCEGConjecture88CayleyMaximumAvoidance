@@ -24,6 +24,30 @@
           "value": "将两个最大字母相同的模式在所提弱不等式中交换位置，即可推出它们的规避数应当相等。一对计数不同的模式就说明最大字母不足以决定规避数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word has maximum zero. Its host count depends on whether it avoids the pattern. An empty pattern occurs in every host. An impossible host stratum contributes zero and all maxima greater than host length are impossible.",
+        "correspondence": {
+          "conclusion": "The p-avoider count is at least the q-avoider count at every host length, with an extra common exact-maximum index in the first reading.",
+          "correspondence": "Readme clauses are paired verbatim to Target.lean. Surjections encode packed words, StrictMono and the pairwise tests encode containment, and the two cardinalities implement the stated avoidance counts.",
+          "definitions": "The packed alphabet is described on p. 268, strict scattered containment and total avoidance on p. 280, and exact-maximum counts on p. 293.",
+          "hypotheses": "In each reading the patterns are Cayley permutations of a common length and the maximum of p is weakly less than that of q.",
+          "reviewer": "site-review-FS12rFQYtIa4SyT1ixFCssZ4k7_9RxGzxiFq6djznx4",
+          "scope": "The positive target is the disjunction of the two universal readings of Conjecture 8.8. The journal counts entail its refutation, and the separate formal result refutes that same target.",
+          "source_statement": "The fixed journal version states Conjecture 8.8 on p. 296 and gives the common pattern length in the preceding preamble on p. 295."
+        },
+        "dependencies": "Target.lean uses finite ordinal functions, finset cardinality and Nat.card from Mathlib. The candidate citation separately imports the pinned TrureTuring declaration for the negated target.",
+        "domains": "Patterns and hosts use consecutive positive integers, reindexed in Lean by finite ordinal ranks. Pattern length, host length and exact maximum are natural numbers.",
+        "evidence": {
+          "audit_sha256": "76ee7069e3e8f6f2d84938929f940342ae5e714dc295945170e49dddb26ab4db",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a8a60b0ec7f7f98ea73a6f3992dea264c4e9ab30b3d9586cc66abd864b9a2e2"
+        },
+        "nonvacuity": "The nonempty length-four patterns 1423 and 1342 have equal maxima and unequal totals at host length seven. The pinned formal refutation uses the distinct patterns 1122 and 1112.",
+        "preparer": "site-publication-593a148810e8114fafac14c48c4edff455f54d4c",
+        "reviewer": "site-review-FS12rFQYtIa4SyT1ixFCssZ4k7_9RxGzxiFq6djznx4",
+        "source_sha256": "bae355378c437aaac4075c9f7ab75fc127380dd77d6a18e8f2325dfcd7b8b943",
+        "target_digest": "0669c754cfcdd5f765e7eade2084040ad0876b7b225583e0c7076ffc373fb0dd"
+      },
       "source": {
         "authors": [
           "Giulio Cerbai",
@@ -37,7 +61,7 @@
         "revision": "593a148810e8114fafac14c48c4edff455f54d4c",
         "sha256": "bae355378c437aaac4075c9f7ab75fc127380dd77d6a18e8f2325dfcd7b8b943"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0669c754cfcdd5f765e7eade2084040ad0876b7b225583e0c7076ffc373fb0dd"
     }
   }

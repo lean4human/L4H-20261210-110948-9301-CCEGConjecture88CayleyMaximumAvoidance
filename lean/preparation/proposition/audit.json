@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty word has k = 0. A positive-length word has 1 ≤ k ≤ n, since its image has exactly k letters.",
+      "clause": "packed-words",
+      "conclusion": "The dependent pair remembers k, which is the largest positive letter of every nonempty packed word it represents.",
+      "definitions": "A function Fin n → Fin k uses only the k available ranks. Surjectivity requires every rank, and increasing each rank by one recovers the positive alphabet.",
+      "dependencies": "The representation uses finite ordinal functions, Function.Surjective and a dependent pair over natural numbers.",
+      "hypotheses": "Surjectivity is part of the word class for patterns and part of the counting filter for hosts. There is no injectivity requirement.",
+      "nonvacuity": "For example 1122 is a valid length-four word at maximum two, so the carrier includes patterns with repeated letters.",
+      "quantifiers": "Each host length n and alphabet size k specifies one class of ranked words. A pattern is drawn from the same construction at length m.",
+      "scope_and_credit": "The consecutive positive alphabet comes from the journal definition on p. 268. The zero-based reindexing is part of the Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If m exceeds n no strictly increasing position map exists. If m is zero the empty position map satisfies the pairwise condition.",
+      "clause": "scattered-occurrence",
+      "conclusion": "An occurrence exists exactly when a map satisfies these requirements. The two counting definitions use the negation of this existence as avoidance.",
+      "definitions": "StrictMono expresses increasing positions. The two biconditionals express strict comparison and equality, which together also determine the reverse strict comparison in a linear order.",
+      "dependencies": "The predicates use linear orders on Fin and StrictMono, with the same increasing relabeling on each alphabet.",
+      "hypotheses": "Positions must be valid host indices and strictly increase, with no adjacency restriction. Each pair must agree in both comparison and equality.",
+      "nonvacuity": "A length-four packed word contains itself via the identity map, and an equal-length different packed word avoids it.",
+      "quantifiers": "One position map runs over the m pattern positions. The order and tie tests apply to every ordered pair of distinct pattern positions i < j.",
+      "scope_and_credit": "The journal definition on p. 280 explicitly uses strict position inequalities and both comparison equivalences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter is empty when k exceeds n or when exactly one of n and k is zero. At n = k = 0 it tests the single empty word for avoidance.",
+      "clause": "exact-maximum-count",
+      "conclusion": "The cardinality of the filtered finite set counts each avoiding word at the chosen length and maximum once.",
+      "definitions": "The finite carrier contains all Fin n → Fin k functions. The filter keeps exactly the surjections in which the pattern has no occurrence.",
+      "dependencies": "The count uses Finset.univ for the finite function type, a classical filter, and finset cardinality.",
+      "hypotheses": "The alphabet size is exact because its every rank must appear. Membership requires both surjectivity and avoidance.",
+      "nonvacuity": "At n = 5 and k = 3 the pinned theorem records 135 avoiders of 1122 and 137 of 1112, showing that this stratum can distinguish patterns.",
+      "quantifiers": "For a chosen pattern p, n is the host length and k independently fixes the one shared host maximum used in a comparison.",
+      "scope_and_credit": "The indexed family is the journal’s Cay_k(p)[n] on p. 293, with a host maximum separate from the host length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Surjectivity gives k ≤ n and each class is finite. Thus the subtype counted by Nat.card is finite despite the natural-number index type.",
+      "clause": "total-count",
+      "conclusion": "Nat.card counts all the avoidance classes together, which is the sum over the disjoint exact-maximum classes k = 0 through n.",
+      "definitions": "The subtype of dependent pairs retains exactly the surjective maps avoiding p. The first component is the uniquely determined maximum of its word.",
+      "dependencies": "The count depends on finite ordinal maps, the surjectivity and occurrence predicates, and finite cardinality via Nat.card.",
+      "hypotheses": "Every counted host has the required length n. Each candidate maximum must admit a surjection and the host must avoid the chosen pattern.",
+      "nonvacuity": "The journal reports unequal totals at n = 7 for the same-maximum patterns 1423 and 1342, so the count can distinguish them.",
+      "quantifiers": "For every n and pattern p this count ranges over all host maximum classes, including the empty-word class when n = 0.",
+      "scope_and_credit": "The definition Cay(p)[n] and the unequal length-seven totals are on the journal’s p. 280.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty pattern the empty host avoids it. The empty pattern occurs at the empty set of positions in all hosts, so its avoidance counts are zero.",
+      "clause": "index-boundaries",
+      "conclusion": "Impossible pairs have no surjective hosts and contribute zero. At length zero the empty host is counted exactly when it avoids the pattern.",
+      "definitions": "MaxLetter reads the rank alphabet size. The dependent pair models length zero with exactly one possible rank alphabet, of size zero.",
+      "dependencies": "These boundary statements follow from surjectivity, Fin 0, the empty position map, and the definition of the two counts.",
+      "hypotheses": "A surjection cannot use more letters than positions, and a positive-length word cannot map into the empty alphabet.",
+      "nonvacuity": "The empty-pattern comparison yields equality. The published witness uses positive sizes and shows that the full comparison is substantive.",
+      "quantifiers": "All length and maximum indices belong to Nat. The exact comparison quantifies n and k independently with no positive-size requirement.",
+      "scope_and_credit": "The journal allows all n ≥ 0 on p. 293. The empty host maximum and zero counts make the frozen indexing convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = 0 both patterns are empty and the premise is equality at zero. The equal-maximum case also includes distinct nonempty patterns.",
+      "clause": "common-pattern-length-and-weak-premise",
+      "conclusion": "For every eligible ordered pair the implication gives the corresponding host-count assertion in each comparison.",
+      "definitions": "Each of p and q has type cayley88Word m, and cayley88MaxLetter reads its own exact alphabet size from the dependent pair.",
+      "dependencies": "The implication uses the common indexed word type and the natural-number weak order on the two pattern maxima.",
+      "hypotheses": "MaxLetter p ≤ MaxLetter q is the premise in both definitions. Equal pattern maxima are included by reflexivity.",
+      "nonvacuity": "Distinct patterns of length four and maximum four from p. 280 satisfy the premise in either orientation.",
+      "quantifiers": "Both comparisons universally bind m and both patterns inside their own disjunct, so the two patterns in each comparison share the same length.",
+      "scope_and_credit": "The same-length preamble is on p. 295, and the weak comparison of pattern maxima is explicit in Conjecture 8.8 on p. 296.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Impossible host strata give two zero counts. For feasible strata the quantification includes all maxima, without identifying k with n.",
+      "clause": "exact-maximum-comparison",
+      "conclusion": "The Lean inequality places the q-count on the left of ≤ and the p-count on the right, which gives the displayed p-count ≥ q-count.",
+      "definitions": "Both counts are evaluated on the length-n surjections to the same k ranks, with avoidance of the corresponding pattern.",
+      "dependencies": "This clause uses the finite rank count and the common-maximum interpretation of the subscript from §8.",
+      "hypotheses": "The two patterns have the same length and the maximum of p is at most the maximum of q. The host maximum is shared between the counts.",
+      "nonvacuity": "At length seven some stratum must fail in the orientation p = 1423, q = 1342, since summing all the hypothetical inequalities contradicts the published totals.",
+      "quantifiers": "After binding m, p and q and imposing their maximum premise, the claim universally binds host length n and exact host maximum k.",
+      "scope_and_credit": "This is the exact-maximum reading of the p. 296 display with the host length supplied as in the definition on p. 293.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the empty host is tested for avoidance under the same convention for both patterns.",
+      "clause": "total-comparison",
+      "conclusion": "The Lean inequality places the q-count on the left of ≤ and the p-count on the right, matching the reverse direction relative to pattern maxima.",
+      "definitions": "The unrestricted count includes all Cayley permutations of the chosen length that avoid the associated pattern.",
+      "dependencies": "This clause uses the total Nat.card count and has no free host maximum parameter.",
+      "hypotheses": "The same pattern length and weak pattern maximum comparison are required. The host length is common to both counts.",
+      "nonvacuity": "At host length seven the p-count is 33710 for p = 1423 and the q-count is 33712 for q = 1342, so the inequality fails with equal pattern maxima.",
+      "quantifiers": "After binding m, p and q and imposing their maximum premise, the claim universally binds host length n.",
+      "scope_and_credit": "This reading follows the prose on p. 296 and uses the total-count notation and data on p. 280.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-length and impossible-stratum conventions are shared by both disjuncts and require no change to the logical connective.",
+      "clause": "disjunction-of-universal-readings",
+      "conclusion": "The target asserts either complete comparison. Its negation requires both universal comparisons to fail.",
+      "definitions": "The Lean target disjoins the exact-maximum claim and the unrestricted claim, using the shared definitions of packed words and avoidance.",
+      "dependencies": "The sum partitions hosts by their unique actual maximum. The separate pinned TrureTuring result also has a negation of the full disjunction.",
+      "hypotheses": "Both disjuncts retain the same-length and weak pattern maximum premise. The exact reading has the additional independently quantified host maximum.",
+      "nonvacuity": "Summing exact-maximum inequalities would imply the total inequality. The length-seven reversal thus rules out both disjuncts.",
+      "quantifiers": "The existential choice of reading is outside the complete universal formulas. Each reading separately quantifies all pattern pairs and host indices.",
+      "scope_and_credit": "The disjunction records the journal’s prose and its underspecified display. The published data are due to the four journal authors and the independent formal refutation is due to the TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a8a60b0ec7f7f98ea73a6f3992dea264c4e9ab30b3d9586cc66abd864b9a2e2",
+  "repository": "lean4human/L4H-20261210-110948-9301-CCEGConjecture88CayleyMaximumAvoidance",
+  "reviewer_operation": "site-review-FS12rFQYtIa4SyT1ixFCssZ4k7_9RxGzxiFq6djznx4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original gives the packed alphabet, scattered occurrence, natural-number and empty cases, and the definitions of both counts. It makes the weak maximum premise and common pattern length explicit in both branches. The Lean target covers those clauses and disjoins the two complete universal comparisons, thereby making the journal’s prose and missing length argument explicit. Published totals on p. 280 reverse the required comparison and the partition by maximum transfers that contradiction to the exact-maximum branch. The pinned result independently refutes both branches for a different pair of patterns.",
+  "source_digest": "bae355378c437aaac4075c9f7ab75fc127380dd77d6a18e8f2325dfcd7b8b943",
+  "target_id": "proposition"
+}
